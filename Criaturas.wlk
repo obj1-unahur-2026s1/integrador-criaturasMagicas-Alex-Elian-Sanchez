@@ -17,9 +17,8 @@ class Criatura {
 class Hada inherits Criatura {
   var kilometrosVuelo = 2
 
-  method kilometrosQuePuedeVolar() = kilometrosVuelo
   override method esAstuta() = astucia > 50
-  override method esExtraordinaria() = super() and self.kilometrosQuePuedeVolar() > 10
+  override method esExtraordinaria() = super() and kilometrosVuelo > 10
 
   method aumentarVuelo(cant) {kilometrosVuelo = (kilometrosVuelo + cant).min(25)}
 }
@@ -46,8 +45,9 @@ class Domador {
 
   method poderExtra() = 150 * self.cantidadDeMascotasConCuernos()
   method esExtraordinario(criatura) = criatura.poderMagico() >= 15 and self.sonTodasVeteranas()
-  method nuevoRol() = if(self.cantidadDeMascotasConCuernos() > 0) {hechicero} else throw new Exception(message="ritual cancelado")
-}
+  method nuevoRol() {
+    if(self.cantidadDeMascotasConCuernos() > 0) {return hechicero} else throw new Exception(message="ritual cancelado")
+}}
 object hechicero {
   method poderExtra() = 0
   method esExtraordinario(criatura) = true
@@ -55,9 +55,8 @@ object hechicero {
 }
 
 class MascotaMitologica {
-  const tieneCuernos
-  const edad
+  const property tieneCuernos
+  const property edad
 
   method esVeterana() = edad > 10
-  method tieneCuernos() = tieneCuernos
 }
